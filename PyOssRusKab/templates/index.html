@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра на перевод: Русский - Кабардинский - Осетинский</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Игра на перевод</h1>
+        
+        <div class="game-area">
+            <!-- Русское слово по центру -->
+            <div class="russian-word" id="russianWord">
+                Загрузка...
+            </div>
+            
+            <!-- Область для ответов -->
+            <div class="answers-section">
+                <!-- Осетинский перевод (слева) -->
+                <div class="answer-box">
+                    <h3>Осетинский перевод</h3>
+                    <div class="drop-zone" id="ossetianDropZone" ondrop="drop(event, 'ossetian')" ondragover="allowDrop(event)">
+                        <span class="placeholder">Перетащите слово сюда</span>
+                    </div>
+                </div>
+                
+                <!-- Кабардинский перевод (справа) -->
+                <div class="answer-box">
+                    <h3>Кабардинский перевод</h3>
+                    <div class="drop-zone" id="kabardianDropZone" ondrop="drop(event, 'kabardian')" ondragover="allowDrop(event)">
+                        <span class="placeholder">Перетащите слово сюда</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Варианты ответов -->
+            <div class="options-section">
+                <div class="options-group">
+                    <h3>Варианты для осетинского:</h3>
+                    <div class="options-container" id="ossetianOptions"></div>
+                </div>
+                
+                <div class="options-group">
+                    <h3>Варианты для кабардинского:</h3>
+                    <div class="options-container" id="kabardianOptions"></div>
+                </div>
+            </div>
+            
+            <!-- Кнопки управления -->
+            <div class="controls">
+                <button id="checkBtn" onclick="checkAnswers()" disabled>Проверить ответы</button>
+                <button id="nextBtn" onclick="loadNewWord()" style="display: none;">Следующее слово</button>
+            </div>
+            
+            <!-- Результат -->
+            <div id="result" class="result"></div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
